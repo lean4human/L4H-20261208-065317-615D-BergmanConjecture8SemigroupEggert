@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The singleton zero semigroup is included. A multiplicative identity is unnecessary.",
+      "clause": "semigroup",
+      "conclusion": "The cardinality bound concerns the carrier of this same multiplication.",
+      "definitions": "SemigroupWithZero supplies associativity and left and right absorption. IsMulCommutative applies to its multiplication.",
+      "dependencies": "Mathlib.Algebra.GroupWithZero.Defs supplies the absorbing-zero semigroup interface.",
+      "hypotheses": "Finiteness is a typeclass. Nilpotence is separately assumed in the next line.",
+      "nonvacuity": "The truncated cyclic semigroup with x³=0 is a model with two nonzero elements.",
+      "quantifiers": "Every finite carrier with the displayed algebraic structure is included.",
+      "scope_and_credit": "Matches Bergman’s §3 after Conventions 7. The noncommutative branch of Question 19 drops a hypothesis of this clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "d=1 is included and forces S to consist of zero.",
+      "clause": "nilpotence",
+      "conclusion": "All products at the chosen length equal zero. The all-zero tuple attains zero, giving the equality S^d={0} used in the paper.",
+      "definitions": "positiveProduct begins at the sole factor when k=0 and multiplies the first factor by the product of the tail otherwise. Associativity makes this equal to the source product.",
+      "dependencies": "The tuple type uses Mathlib.Data.Fin.Basic.",
+      "hypotheses": "The tuple ranges over the semigroup with zero.",
+      "nonvacuity": "With x³=0, three factors always give zero and x times x can be nonzero.",
+      "quantifiers": "There exists one k before the universal tuple quantifier, corresponding to d=k+1.",
+      "scope_and_credit": "Matches Bergman’s definition immediately before Conjecture 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the power is x itself. Zero is outside the positive range.",
+      "clause": "exponent",
+      "conclusion": "The scalar multiplying the image size is n.",
+      "definitions": "positivePower takes n-1 as its index, hence multiplies n copies because n is positive.",
+      "dependencies": "Natural subtraction and order use Lean and Mathlib natural numbers.",
+      "hypotheses": "The strict positivity assumption justifies the index conversion.",
+      "nonvacuity": "The quantifier includes n=1, primes and composite exponents.",
+      "quantifiers": "The bound applies at every positive n for each eligible S.",
+      "scope_and_credit": "Bergman states the full range in equation (8). The prime case suffices by the semigroup argument in Lemma 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is omitted, including when it is the image of many inputs. The power image may have no nonzero element.",
+      "clause": "image",
+      "conclusion": "Equal values produced by different inputs count once.",
+      "definitions": "The subtype carries y with propositional evidence of nonzeroness and membership in the pure power image.",
+      "dependencies": "Subtype equality identifies entries by equal carrier values.",
+      "hypotheses": "The exponent comes from the positive quantifier and k=n-1.",
+      "nonvacuity": "For the cyclic example with x³=0, x² is a nonzero second power.",
+      "quantifiers": "A potential output y is included if some x in the entire carrier has that power.",
+      "scope_and_credit": "Bergman’s S^(n) is the pure power image. Question 11 separately counts each length’s mixed products of a specified subset.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the cardinalities coincide. An empty nonzero image gives zero on the left.",
+      "clause": "bound",
+      "conclusion": "The number of nonzero elements of S is at least n times the number of distinct nonzero nth powers.",
+      "definitions": "Both cardinalities are the sizes of finite subtypes. On the right, every element unequal to zero is counted.",
+      "dependencies": "Mathlib.SetTheory.Cardinal.Finite supplies Nat.card. The frozen declaration and prime reduction were compiled independently.",
+      "hypotheses": "Finite S gives finiteness of both subtypes.",
+      "nonvacuity": "With N=n=2 the cyclic model gives the sharp comparison 2≤2.",
+      "quantifiers": "The inequality is under the outer universal carrier and exponent binders and the nilpotence and positivity hypotheses.",
+      "scope_and_credit": "Matches equation (8), with inequality direction written as ≤. Lemma 9 and the equality models are due to Bergman. The examples of Ma and Zhang concern Question 15.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8b5830387fa44f3bcf5a29d147fd2e30cf64e55f5fa44d2b907980eb7c59cc38",
+  "repository": "lean4human/L4H-20261208-065317-615D-BergmanConjecture8SemigroupEggert",
+  "reviewer_operation": "site-review-npHI8_-mHHahJinE9z4stOa7RB3KMmmEh-W8220xOMs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five anchors account for the whole of Bergman’s Conjecture 8 and its definitions from §3, including every semigroup hypothesis, the common nilpotence length, all positive exponents, the pure power image and both nonzero cardinalities. The bilingual publication text and the official frozen Target.lean bind the same proposition. Lemma 9 and Questions 11 and 15 supply context and independent results. The source also asks about changed hypotheses in Question 19.",
+  "source_digest": "ece087ea60b2bec28bc18da100882d26924166daffd0a6108cbfcc583600b866",
+  "target_id": "proposition"
+}
