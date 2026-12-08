@@ -24,6 +24,30 @@
           "value": "这个猜想询问有限幂零半群的幂映射能取到多少个不同的非零值。截断循环半群的非零元素数被指数整除时可以达到等号。由引理 9，本题的反例也会否证 Eggert 原先的代数猜想。"
         }
       },
+      "review": {
+        "boundary_cases": "Exponent one gives the identity power map and equality. The one-element zero semigroup is included. At or above any uniform nilpotence length the nonzero power image is empty. The source assumes a positive exponent.",
+        "correspondence": {
+          "conclusion": "Multiplying the cardinality of the nonzero power image by n gives a lower bound for the number of nonzero elements of S.",
+          "correspondence": "With n positive, (n - 1) + 1 is n. Nat.card counts each nonzero power value once and every nonzero carrier element once on the respective sides. Lean writes ≤ with the scaled image size on the left.",
+          "definitions": "The recursively defined right-associated product takes k+1 factors. Constant input gives the positive power. Nilpotence requires a single length valid for all tuples. A nonzero power is a nonzero value with a preimage.",
+          "hypotheses": "S is a finite associative commutative semigroup with a two-sided absorbing zero, nilpotent at some positive length. The bound is quantified over every positive integer exponent.",
+          "reviewer": "site-review-npHI8_-mHHahJinE9z4stOa7RB3KMmmEh-W8220xOMs",
+          "scope": "The proposition is Bergman’s entire semigroup Conjecture 8. Lemma 9 establishes its dependence on the prime-exponent case and the implication from Eggert’s algebraic conjecture. Questions 11 and 15 and the extensions in Question 19 concern separate propositions.",
+          "source_statement": "George M. Bergman, Thoughts on Eggert’s Conjecture, arXiv:1206.0326v2, §3, Conventions 7, Conjecture 8 and equation (8), printed p. 5. The v1 statement and the author’s journal-format copy agree."
+        },
+        "dependencies": "The target uses three pinned Mathlib imports for semigroups with zero, Fin tuples and finite cardinality. It elaborates with Lean 4.35.0 at Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The separate Lean reduction requires the universal bound at each prime.",
+        "domains": "The carrier S ranges over a universe-polymorphic Type with SemigroupWithZero, IsMulCommutative and Finite. Positive exponents are natural numbers with the strict positivity hypothesis.",
+        "evidence": {
+          "audit_sha256": "d472514868a217387f0966460fdfdb4035bc560ac9aa4aef92bc2414eda2e590",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8b5830387fa44f3bcf5a29d147fd2e30cf64e55f5fa44d2b907980eb7c59cc38"
+        },
+        "nonvacuity": "The truncated cyclic semigroup {0,x,…,x^N} with x^(N+1)=0 satisfies the hypotheses. It has N nonzero elements and floor(N/n) distinct nonzero nth powers. In particular, N=n=2 gives a nonempty image and equality.",
+        "preparer": "site-publication-879c7dbefd00773727e891f3e7325d01b6013dd9",
+        "reviewer": "site-review-npHI8_-mHHahJinE9z4stOa7RB3KMmmEh-W8220xOMs",
+        "source_sha256": "ece087ea60b2bec28bc18da100882d26924166daffd0a6108cbfcc583600b866",
+        "target_digest": "8e9a97d3705a2d036a6208209176f10e23615d04cc425679d06ea7cc56b43f84"
+      },
       "source": {
         "authors": [
           "George M. Bergman"
@@ -34,7 +58,7 @@
         "revision": "879c7dbefd00773727e891f3e7325d01b6013dd9",
         "sha256": "ece087ea60b2bec28bc18da100882d26924166daffd0a6108cbfcc583600b866"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8e9a97d3705a2d036a6208209176f10e23615d04cc425679d06ea7cc56b43f84"
     }
   }

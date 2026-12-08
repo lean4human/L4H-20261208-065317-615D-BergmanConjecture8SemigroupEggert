@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(S\\) be a finite nilpotent commutative semigroup with absorbing zero.",
+      "id": "semigroup",
+      "lean_fragment": "∀ (S : Type*) [SemigroupWithZero S] [IsMulCommutative S] [Finite S],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Nilpotence means that some integer \\(d\\ge 1\\) satisfies \\(s_1s_2\\cdots s_d=0\\) for all \\(s_1,\\ldots,s_d\\in S\\).",
+      "id": "nilpotence",
+      "lean_fragment": "∃ k : ℕ, ∀ xs : Fin (k + 1) → S, BergmanConjecture8.positiveProduct k xs = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer \\(n\\), set",
+      "id": "exponent",
+      "lean_fragment": "∀ n : ℕ, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "P_n(S)=\\{x^n\\mid x\\in S,\\ x^n\\ne 0\\}.",
+      "id": "image",
+      "lean_fragment": "{y : S // y ≠ 0 ∧ ∃ x : S, BergmanConjecture8.positivePower x k = y}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\left|S\\setminus\\{0\\}\\right|\\ge n\\,\\left|P_n(S)\\right|.",
+      "id": "bound",
+      "lean_fragment": "n * Nat.card (BergmanConjecture8.NonzeroPowers S (n - 1)) ≤\n        Nat.card {x : S // x ≠ 0}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-879c7dbefd00773727e891f3e7325d01b6013dd9",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the count of distinct nonzero powers for every positive exponent. Bergman’s Lemma 9 reduces the general comparison to prime exponents. The general prime bound remains open in the evidence reviewed here.",
+      "credit": "George M. Bergman posed the semigroup conjecture in arXiv:1206.0326v1 in 2012. The wording uses §3, Conjecture 8 and equation (8) of v2. Eggert’s earlier conjecture concerns algebra dimensions. Haobo Ma and Wenlin Zhang provide counterexamples to the separate Question 15.",
+      "motivation": "How many distinct nonzero values can a power map take in a finite nilpotent commutative semigroup? Truncated cyclic semigroups attain the proposed bound when their nonzero size is divisible by the exponent.",
+      "statement": "Let \\(S\\) be a finite nilpotent commutative semigroup with absorbing zero. For each positive integer \\(n\\), set\n\\[\nP_n(S)=\\{x^n\\mid x\\in S,\\ x^n\\ne 0\\}.\n\\]\nProve or disprove that every such \\(S\\) and every positive integer \\(n\\) satisfy\n\\[\n\\left|S\\setminus\\{0\\}\\right|\\ge n\\,\\left|P_n(S)\\right|.\n\\]",
+      "title": "Semigroup version of Eggert’s Conjecture (Bergman, Conjecture 8)"
+    },
+    "zh": {
+      "contribution": "Lean 对每个正整数指数形式化不同非零幂值的基数界。Bergman 的引理 9 将一般不等式归约到素数指数。所核查的证据仍缺任意有限幂零交换半群的素数指数界。",
+      "credit": "George M. Bergman 在 2012 年的 arXiv:1206.0326v1 中提出半群猜想。题面依据 v2 第 3 节猜想 8、式 (8)。Eggert 更早提出的是代数维数猜想。Haobo Ma 和 Wenlin Zhang 给出了第 15 问的反例。",
+      "motivation": "有限幂零交换半群的幂映射能取到多少个不同的非零值？截断循环半群的非零元素数被指数整除时达到猜想中的界。",
+      "statement": "设 \\(S\\) 是带吸收零元的有限幂零交换半群。对每个正整数 \\(n\\)，定义\n\\[\nP_n(S)=\\{x^n\\mid x\\in S,\\ x^n\\ne 0\\}.\n\\]\n证明或否证以下断言：对所有这样的 \\(S\\) 和每个正整数 \\(n\\)，都有\n\\[\n\\left|S\\setminus\\{0\\}\\right|\\ge n\\,\\left|P_n(S)\\right|.\n\\]",
+      "title": "Eggert 猜想的半群版本（Bergman 猜想 8）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-065317-615D-BergmanConjecture8SemigroupEggert",
+  "review_scope": {
+    "boundary_cases": "Exponent one gives the identity power map and equality. The one-element zero semigroup is included. At or above any uniform nilpotence length the nonzero power image is empty. The source assumes a positive exponent.",
+    "correspondence": {
+      "conclusion": "Multiplying the cardinality of the nonzero power image by n gives a lower bound for the number of nonzero elements of S.",
+      "correspondence": "With n positive, (n - 1) + 1 is n. Nat.card counts each nonzero power value once and every nonzero carrier element once on the respective sides. Lean writes ≤ with the scaled image size on the left.",
+      "definitions": "The recursively defined right-associated product takes k+1 factors. Constant input gives the positive power. Nilpotence requires a single length valid for all tuples. A nonzero power is a nonzero value with a preimage.",
+      "hypotheses": "S is a finite associative commutative semigroup with a two-sided absorbing zero, nilpotent at some positive length. The bound is quantified over every positive integer exponent.",
+      "reviewer": "site-review-npHI8_-mHHahJinE9z4stOa7RB3KMmmEh-W8220xOMs",
+      "scope": "The proposition is Bergman’s entire semigroup Conjecture 8. Lemma 9 establishes its dependence on the prime-exponent case and the implication from Eggert’s algebraic conjecture. Questions 11 and 15 and the extensions in Question 19 concern separate propositions.",
+      "source_statement": "George M. Bergman, Thoughts on Eggert’s Conjecture, arXiv:1206.0326v2, §3, Conventions 7, Conjecture 8 and equation (8), printed p. 5. The v1 statement and the author’s journal-format copy agree."
+    },
+    "dependencies": "The target uses three pinned Mathlib imports for semigroups with zero, Fin tuples and finite cardinality. It elaborates with Lean 4.35.0 at Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The separate Lean reduction requires the universal bound at each prime.",
+    "domains": "The carrier S ranges over a universe-polymorphic Type with SemigroupWithZero, IsMulCommutative and Finite. Positive exponents are natural numbers with the strict positivity hypothesis.",
+    "nonvacuity": "The truncated cyclic semigroup {0,x,…,x^N} with x^(N+1)=0 satisfies the hypotheses. It has N nonzero elements and floor(N/n) distinct nonzero nth powers. In particular, N=n=2 gives a nonempty image and equality.",
+    "preparer": "site-publication-879c7dbefd00773727e891f3e7325d01b6013dd9",
+    "reviewer": "site-review-npHI8_-mHHahJinE9z4stOa7RB3KMmmEh-W8220xOMs",
+    "source_sha256": "ece087ea60b2bec28bc18da100882d26924166daffd0a6108cbfcc583600b866",
+    "target_digest": "8e9a97d3705a2d036a6208209176f10e23615d04cc425679d06ea7cc56b43f84"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "George M. Bergman"
+    ],
+    "locator": "§3, Conjecture 8, equation (8), printed p. 5 (PDF p. 5), immediately before Lemma 9.",
+    "path": "README.md",
+    "prior_credit": "George M. Bergman formulated Conjecture 8 and proved in Lemma 9 that Eggert’s algebraic conjecture implies it. Bergman’s Corollary 10 controls each mixed product set of a selected finite subset separately, and the paragraph after it extends that result to prime powers. Section 5 gives equality examples. Kim and Park’s theorem applies to commutative nilpotent monomial algebras, as reported in §6, reference [11]. Haobo Ma and Wenlin Zhang's related constructions answer Question 15 about powers of linear combinations in contracted semigroup algebras. The inequality at prime exponents for arbitrary finite nilpotent commutative semigroups remains unresolved in the sources and fixed Lean revision reviewed here.",
+    "revision": "879c7dbefd00773727e891f3e7325d01b6013dd9",
+    "sha256": "ece087ea60b2bec28bc18da100882d26924166daffd0a6108cbfcc583600b866"
+  },
+  "source_digest": "ece087ea60b2bec28bc18da100882d26924166daffd0a6108cbfcc583600b866",
+  "sources": {
+    "README.md": {
+      "sha256": "ece087ea60b2bec28bc18da100882d26924166daffd0a6108cbfcc583600b866"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.GroupWithZero.Defs\nimport Mathlib.Data.Fin.Basic\nimport Mathlib.SetTheory.Cardinal.Finite\n\n/-- The product of the `k + 1` entries, using the semigroup multiplication. -/\ndef BergmanConjecture8.positiveProduct {S : Type*} [Mul S] :\n    (k : ℕ) → (Fin (k + 1) → S) → S\n  | 0, xs => xs 0\n  | k + 1, xs => xs 0 * BergmanConjecture8.positiveProduct k (fun i => xs i.succ)\n\n/-- The power with `k + 1` factors all equal to `x`. -/\ndef BergmanConjecture8.positivePower {S : Type*} [Mul S] (x : S) (k : ℕ) : S :=\n  BergmanConjecture8.positiveProduct k (fun _ => x)\n\n/-- A single positive length at which every product equals the absorbing zero. -/\ndef BergmanConjecture8.Nilpotent (S : Type*) [SemigroupWithZero S] : Prop :=\n  ∃ k : ℕ, ∀ xs : Fin (k + 1) → S, BergmanConjecture8.positiveProduct k xs = 0\n\n/-- The distinct nonzero powers with `k + 1` factors, counted by their values in `S`. -/\ndef BergmanConjecture8.NonzeroPowers (S : Type*) [SemigroupWithZero S] (k : ℕ) :=\n  {y : S // y ≠ 0 ∧ ∃ x : S, BergmanConjecture8.positivePower x k = y}\n\n/-- Bergman, *Thoughts on Eggert's Conjecture*, Conjecture 8. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (S : Type*) [SemigroupWithZero S] [IsMulCommutative S] [Finite S],\n    BergmanConjecture8.Nilpotent S →\n    ∀ n : ℕ, 0 < n →\n      n * Nat.card (BergmanConjecture8.NonzeroPowers S (n - 1)) ≤\n        Nat.card {x : S // x ≠ 0}\n",
+    "state": "preparing",
+    "target_digest": "8e9a97d3705a2d036a6208209176f10e23615d04cc425679d06ea7cc56b43f84"
+  },
+  "target_id": "proposition"
+}
